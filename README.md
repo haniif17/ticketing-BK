@@ -1,31 +1,26 @@
 # BengTix – Ticketing App (WBK 2026) · SOAL 2: Manajemen Tipe Tiket
 
 Proyek Ticketing App hasil Modul 1–14, ditambah fitur **Soal 2 (NIM genap): Manajemen Tipe Tiket (CRUD)**.
-Database proyek ini: `ticketing_app_soal2` (file `ticketing_app_soal2.sql` ada di folder ini).
+Database proyek ini: `ticketing_app_soal2`. Dump database tidak disertakan; gunakan migration dan seeder untuk menyiapkan database.
 
 ## Cara menjalankan (Laragon)
 
 1. Letakkan folder ini di mana saja (misalnya `C:\laragon\www\ticketing_app_soal2`).
-2. Di Laragon klik **Start All**, lalu import database:
-   - **HeidiSQL** (tombol *Database* di Laragon): *File → Run SQL file…* → pilih `ticketing_app_soal2.sql`
-   - atau **phpMyAdmin**: tab *Import* → pilih `ticketing_app_soal2.sql`
-
-   Database `ticketing_app_soal2` dibuat otomatis, sudah berisi tabel dan data awal.
-3. Klik tombol **Terminal** di Laragon, masuk ke folder ini, lalu jalankan:
+2. Di Laragon klik **Start All**. Klik tombol **Terminal**, masuk ke folder ini, lalu jalankan:
 
    ```bash
    composer install
    copy .env.example .env
    php artisan key:generate
+   php artisan migrate --seed
    php artisan serve
    ```
 
-4. Buka http://localhost:8000
+   Jika ditanya untuk membuat database `ticketing_app_soal2`, ketik `yes`.
+3. Buka http://localhost:8000
 
 Pengaturan database di `.env`: `DB_DATABASE=ticketing_app_soal2`, `DB_USERNAME=root`, `DB_PASSWORD=` (kosong, default Laragon).
 
-- Tidak perlu `php artisan migrate --seed` jika file SQL sudah di-import.
-- Tanpa file SQL: jalankan `php artisan migrate --seed` (ketik `yes` jika ditanya membuat database).
 - Mengulang data dari awal: `php artisan migrate:fresh --seed`.
 - Jika di PowerShell muncul `'php' is not recognized`, pakai Terminal Laragon atau *Laragon → Tools → Path → Add Laragon to Path*.
 - Tailwind CSS dan DaisyUI dimuat dari CDN (sesuai modul), jadi perlu internet saat membuka web.
