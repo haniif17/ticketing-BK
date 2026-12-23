@@ -122,6 +122,39 @@ class TicketingAppTest extends TestCase
         $this->actingAs($admin)->get('/admin/histories/1')->assertOk()->assertSee('Detail Pemesanan');
     }
 
+    public function test_dashboard_admin_menampilkan_event_aktif(): void
+    {
+        \Illuminate\Support\Carbon::setTestNow('2026-12-23 10:00:00');
+
+        Event::create([
+            'user_id' => $this->admin()->id,
+            'judul' => 'Event Aktif Hari Ini',
+            'deskripsi' => 'Event aktif untuk pengujian dashboard.',
+            'tanggal_waktu' => '2026-12-23 15:00:00',
+            'lokasi' => 'Aula Aktif',
+            'kategori_id' => 1,
+            'gambar' => 'aktif.jpg',
+        ]);
+        Event::create([
+            'user_id' => $this->admin()->id,
+            'judul' => 'Event Sudah Lewat',
+            'deskripsi' => 'Event lama untuk pengujian dashboard.',
+            'tanggal_waktu' => '2026-12-22 15:00:00',
+            'lokasi' => 'Aula Lama',
+            'kategori_id' => 1,
+            'gambar' => 'lama.jpg',
+        ]);
+
+        $this->actingAs($this->admin())
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('Event yang Sedang Aktif')
+            ->assertSee('Event Aktif Hari Ini')
+            ->assertDontSee('Event Sudah Lewat');
+
+        \Illuminate\Support\Carbon::setTestNow();
+    }
+
     public function test_admin_crud_kategori(): void
     {
         $admin = $this->admin();
@@ -179,6 +212,32 @@ class TicketingAppTest extends TestCase
         $this->actingAs($admin)->delete("/admin/events/{$event->id}")
             ->assertRedirect(route('admin.events.index'));
         $this->assertDatabaseMissing('events', ['id' => $event->id]);
+    }
+
+    public function test_admin_bisa_upload_gambar_event_webp(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'event-webp-');
+        $image = imagecreatetruecolor(100, 100);
+        imagewebp($image, $path);
+        imagedestroy($image);
+
+        $file = new UploadedFile($path, 'poster.webp', 'image/webp', null, true);
+
+        $this->actingAs($this->admin())->post('/admin/events', [
+            'judul' => 'Event WEBP',
+            'deskripsi' => 'Pengujian upload gambar WEBP.',
+            'tanggal_waktu' => '2027-02-20T09:00',
+            'lokasi' => 'Aula Kampus',
+            'kategori_id' => 2,
+            'gambar' => $file,
+        ])->assertRedirect(route('admin.events.index'));
+
+        $event = Event::where('judul', 'Event WEBP')->firstOrFail();
+        $this->assertStringEndsWith('.webp', $event->gambar);
+        $this->assertFileExists(public_path('images/events/' . $event->gambar));
+
+        File::delete(public_path('images/events/' . $event->gambar));
+        File::delete($path);
     }
 
     public function test_admin_crud_tiket(): void

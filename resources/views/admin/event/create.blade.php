@@ -81,10 +81,10 @@
                         <label class="label">
                             <span class="label-text font-semibold">Gambar Event</span>
                         </label>
-                        <input type="file" name="gambar" accept="image/*"
+                        <input type="file" name="gambar" accept="image/jpeg,image/png,image/gif,image/svg+xml,image/webp,.webp"
                             class="file-input file-input-bordered w-full" required />
                         <label class="label">
-                            <span class="label-text-alt">Format: JPG, PNG, max 2MB</span>
+                            <span class="label-text-alt">Format: JPG, PNG, GIF, SVG, WEBP, max 2MB</span>
                         </label>
                     </div>
 

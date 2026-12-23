@@ -41,7 +41,7 @@ class EventController extends Controller
             'tanggal_waktu' => 'required|date',
             'lokasi' => 'required|string|max:255',
             'kategori_id' => 'required|exists:kategoris,id',
-            'gambar' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'gambar' => 'required|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
         ]);
 
         // Handle file upload -> disimpan di public/images/events
@@ -98,7 +98,7 @@ class EventController extends Controller
                 'tanggal_waktu' => 'required|date',
                 'lokasi' => 'required|string|max:255',
                 'kategori_id' => 'required|exists:kategoris,id',
-                'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+                'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
             ]);
 
             // Handle file upload
