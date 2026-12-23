@@ -244,18 +244,15 @@ class TicketingAppTest extends TestCase
     {
         $admin = $this->admin();
 
-        // SOAL 2: tipe tiket memakai id dari tabel tipe_tikets
-        $reguler = \App\Models\TipeTiket::where('nama', 'Reguler')->value('id');
-
         $this->actingAs($admin)->post('/admin/tickets', [
-            'event_id' => 2, 'tipe_tiket_id' => $reguler, 'harga' => 75000, 'stok' => 50,
+            'event_id' => 2, 'tipe' => 'reguler', 'harga' => 75000, 'stok' => 50,
         ])->assertRedirect(route('admin.events.show', 2));
-        $tiket = Tiket::where('event_id', 2)->where('tipe_tiket_id', $reguler)->firstOrFail();
+        $tiket = Tiket::where('event_id', 2)->where('tipe', 'reguler')->firstOrFail();
 
         $this->actingAs($admin)->put("/admin/tickets/{$tiket->id}", [
-            'tipe_tiket_id' => $reguler, 'harga' => 80000, 'stok' => 40,
+            'tipe' => 'premium', 'harga' => 80000, 'stok' => 40,
         ])->assertRedirect(route('admin.events.show', 2));
-        $this->assertDatabaseHas('tikets', ['id' => $tiket->id, 'stok' => 40]);
+        $this->assertDatabaseHas('tikets', ['id' => $tiket->id, 'tipe' => 'premium', 'stok' => 40]);
 
         $this->actingAs($admin)->delete("/admin/tickets/{$tiket->id}")
             ->assertRedirect(route('admin.events.show', 2));

@@ -22,7 +22,7 @@ class HistoriesController extends Controller
      */
     public function show(string $history)
     {
-        $order = Order::with(['detailOrders.tiket.tipeTiket', 'event', 'user'])->findOrFail($history); // SOAL 2
+        $order = Order::with(['detailOrders.tiket', 'event', 'user'])->findOrFail($history);
 
         return view('admin.history.show', compact('order'));
     }

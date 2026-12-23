@@ -11,18 +11,10 @@ class Tiket extends Model
 
     protected $fillable = [
         'event_id',
-        'tipe_tiket_id', // SOAL 2: menggantikan kolom enum 'tipe'
+        'tipe',
         'harga',
         'stok',
     ];
-
-    /**
-     * SOAL 2 - tipe tiket (Reguler, Premium, VIP, Early Bird, ...)
-     */
-    public function tipeTiket()
-    {
-        return $this->belongsTo(TipeTiket::class);
-    }
 
     public function event()
     {

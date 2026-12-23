@@ -18,7 +18,7 @@ class TipeTiketController extends Controller
      */
     public function index()
     {
-        $ticketTypes = TipeTiket::withCount('tikets')->orderBy('nama')->get();
+        $ticketTypes = TipeTiket::orderBy('nama')->get();
 
         return view('admin.ticket-type.index', compact('ticketTypes'));
     }
@@ -44,8 +44,7 @@ class TipeTiketController extends Controller
 
     /**
      * UPDATE - mengubah nama tipe tiket.
-     * Karena tiket menyimpan tipe_tiket_id (bukan teks), semua tiket yang memakai tipe ini
-     * otomatis ikut menampilkan nama baru.
+     * Master tipe tiket dikelola terpisah dari kolom tipe Modul 10 pada tiket.
      */
     public function update(Request $request, string $id)
     {
@@ -67,19 +66,11 @@ class TipeTiketController extends Controller
 
     /**
      * DELETE - menghapus tipe tiket yang sudah tidak digunakan.
-     * Jika masih dipakai oleh tiket di suatu event, penghapusan ditolak.
+     * Master tipe tiket dikelola terpisah dari kolom tipe Modul 10.
      */
     public function destroy(string $id)
     {
-        $tipeTiket = TipeTiket::withCount('tikets')->findOrFail($id);
-
-        if ($tipeTiket->tikets_count > 0) {
-            return redirect()->route('admin.ticket-types.index')->with(
-                'error',
-                "Tipe tiket \"{$tipeTiket->nama}\" tidak bisa dihapus karena masih dipakai oleh {$tipeTiket->tikets_count} tiket."
-            );
-        }
-
+        $tipeTiket = TipeTiket::findOrFail($id);
         $tipeTiket->delete();
 
         return redirect()->route('admin.ticket-types.index')->with('success', 'Tipe tiket berhasil dihapus.');

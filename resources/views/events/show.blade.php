@@ -46,7 +46,7 @@
                             @forelse ($event->tikets as $tiket)
                                 <div class="card card-side shadow-sm p-4 items-center">
                                     <div class="flex-1">
-                                        <h4 class="font-bold">{{ $tiket->tipeTiket?->nama ?? 'Tiket' }}</h4> {{-- SOAL 2 --}}
+                                        <h4 class="font-bold">{{ ucfirst($tiket->tipe) }}</h4>
                                         <p class="text-sm text-gray-500">Stok: <span id="stock-{{ $tiket->id }}">{{ $tiket->stok }}</span></p>
                                         <p class="text-sm mt-2">{{ $tiket->keterangan ?? '' }}</p>
                                     </div>
@@ -145,7 +145,7 @@
                         id: {{ $tiket->id }},
                         price: {{ $tiket->harga ?? 0 }},
                         stock: {{ $tiket->stok }},
-                        tipe: @json($tiket->tipeTiket?->nama ?? 'Tiket') // SOAL 2
+                        tipe: @json(ucfirst($tiket->tipe))
                     },
                 @endforeach
             };

@@ -16,11 +16,4 @@ class TipeTiket extends Model
         'nama',
     ];
 
-    /**
-     * Satu tipe tiket bisa dipakai oleh banyak tiket (di berbagai event).
-     */
-    public function tikets()
-    {
-        return $this->hasMany(Tiket::class);
-    }
 }

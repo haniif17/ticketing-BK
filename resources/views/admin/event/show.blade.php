@@ -140,12 +140,12 @@
                         @forelse ($tickets as $index => $ticket)
                             <tr>
                                 <th>{{ $index + 1 }}</th>
-                                <td>{{ $ticket->tipeTiket?->nama ?? '-' }}</td> {{-- SOAL 2 --}}
+                                <td>{{ ucfirst($ticket->tipe) }}</td>
                                 <td>Rp {{ number_format($ticket->harga, 0, ',', '.') }}</td>
                                 <td>{{ $ticket->stok }}</td>
                                 <td>
                                     <button class="btn btn-sm btn-primary mr-2" onclick="openEditModal(this)"
-                                        data-id="{{ $ticket->id }}" data-tipe-id="{{ $ticket->tipe_tiket_id }}"
+                                        data-id="{{ $ticket->id }}" data-tipe="{{ $ticket->tipe }}"
                                         data-harga="{{ (int) $ticket->harga }}" data-stok="{{ $ticket->stok }}">Edit</button>
                                     <button class="btn btn-sm bg-red-500 text-white" onclick="openDeleteModal(this)"
                                         data-id="{{ $ticket->id }}">Hapus</button>
@@ -175,19 +175,11 @@
                 <label class="label">
                     <span class="label-text font-semibold">Tipe Ticket</span>
                 </label>
-                {{-- SOAL 2 - pilihan diambil dari menu Tipe Tiket --}}
-                <select name="tipe_tiket_id" class="select select-bordered w-full" required>
+                <select name="tipe" class="select select-bordered w-full" required>
                     <option value="" disabled selected>Pilih Tipe Ticket</option>
-                    @foreach ($ticketTypes as $tipe)
-                        <option value="{{ $tipe->id }}">{{ $tipe->nama }}</option>
-                    @endforeach
+                    <option value="reguler">Regular</option>
+                    <option value="premium">Premium</option>
                 </select>
-                <label class="label">
-                    <span class="label-text-alt">
-                        Tipe belum ada? Tambahkan di menu
-                        <a href="{{ route('admin.ticket-types.index') }}" class="link link-primary">Tipe Tiket</a>.
-                    </span>
-                </label>
             </div>
 
             <div class="form-control mb-4">
@@ -227,12 +219,10 @@
                 <label class="label">
                     <span class="label-text font-semibold">Tipe Ticket</span>
                 </label>
-                {{-- SOAL 2 - pilihan diambil dari menu Tipe Tiket --}}
-                <select name="tipe_tiket_id" id="edit_tipe" class="select select-bordered w-full" required>
+                <select name="tipe" id="edit_tipe" class="select select-bordered w-full" required>
                     <option value="" disabled selected>Pilih Tipe Ticket</option>
-                    @foreach ($ticketTypes as $tipe)
-                        <option value="{{ $tipe->id }}">{{ $tipe->nama }}</option>
-                    @endforeach
+                    <option value="reguler">Regular</option>
+                    <option value="premium">Premium</option>
                 </select>
             </div>
 
@@ -290,7 +280,7 @@
 
         function openEditModal(button) {
             const id = button.dataset.id;
-            const tipe = button.dataset.tipeId; // SOAL 2: id dari tabel tipe_tikets
+            const tipe = button.dataset.tipe;
             const harga = button.dataset.harga;
             const stok = button.dataset.stok;
 

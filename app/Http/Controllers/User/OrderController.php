@@ -35,7 +35,7 @@ class OrderController extends Controller
     {
         abort_if((int) $order->user_id !== (int) Auth::id(), 403, 'Pesanan ini bukan milik Anda.');
 
-        $order->load('detailOrders.tiket.tipeTiket', 'event'); // SOAL 2: muat tipe tiket
+        $order->load('detailOrders.tiket', 'event');
 
         return view('orders.show', compact('order'));
     }
@@ -78,7 +78,7 @@ class OrderController extends Controller
                     }
 
                     if ($t->stok < $it['jumlah']) {
-                        $namaTipe = $t->tipeTiket?->nama ?? 'tiket'; // SOAL 2
+                        $namaTipe = ucfirst($t->tipe ?? 'tiket');
                         throw new \Exception("Stok tidak cukup untuk tipe: {$namaTipe}");
                     }
 

@@ -9,8 +9,7 @@ class EventController extends Controller
 {
     public function show(Event $event)
     {
-        // SOAL 2: ikut muat tipe tiket dari setiap tiket
-        $event->load(['tikets.tipeTiket', 'kategori', 'user']);
+        $event->load(['tikets', 'kategori', 'user']);
 
         return view('events.show', compact('event'));
     }

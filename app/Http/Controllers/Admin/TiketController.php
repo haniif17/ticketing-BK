@@ -15,11 +15,11 @@ class TiketController extends Controller
     {
         $validatedData = $request->validate([
             'event_id' => 'required|exists:events,id',
-            'tipe_tiket_id' => 'required|exists:tipe_tikets,id', // SOAL 2
+            'tipe' => 'required|string|in:reguler,premium',
             'harga' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
         ], [
-            'tipe_tiket_id.required' => 'Tipe tiket wajib dipilih.',
+            'tipe.required' => 'Tipe tiket wajib dipilih.',
         ]);
 
         // Create the ticket
@@ -36,11 +36,11 @@ class TiketController extends Controller
         $ticket = Tiket::findOrFail($id);
 
         $validatedData = $request->validate([
-            'tipe_tiket_id' => 'required|exists:tipe_tikets,id', // SOAL 2
+            'tipe' => 'required|string|in:reguler,premium',
             'harga' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
         ], [
-            'tipe_tiket_id.required' => 'Tipe tiket wajib dipilih.',
+            'tipe.required' => 'Tipe tiket wajib dipilih.',
         ]);
 
         $ticket->update($validatedData);

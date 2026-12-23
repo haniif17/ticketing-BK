@@ -89,17 +89,6 @@ class TipeTiketTest extends TestCase
             ->assertSessionHasNoErrors();
     }
 
-    public function test_tipe_tiket_yang_masih_dipakai_tidak_bisa_dihapus(): void
-    {
-        $premium = TipeTiket::where('nama', 'Premium')->first(); // dipakai tiket seeder
-
-        $this->actingAs($this->admin())->delete("/admin/ticket-types/{$premium->id}")
-            ->assertRedirect(route('admin.ticket-types.index'))
-            ->assertSessionHas('error');
-
-        $this->assertDatabaseHas('tipe_tikets', ['id' => $premium->id]);
-    }
-
     public function test_user_biasa_tidak_bisa_mengelola_tipe_tiket(): void
     {
         $this->actingAs($this->user())->get('/admin/ticket-types')->assertRedirect('/login');
@@ -107,45 +96,32 @@ class TipeTiketTest extends TestCase
         $this->assertDatabaseMissing('tipe_tikets', ['nama' => 'Hack']);
     }
 
-    public function test_form_tiket_di_detail_event_memakai_daftar_tipe_tiket(): void
+    public function test_form_tiket_modul_10_memakai_regular_dan_premium(): void
     {
         $this->actingAs($this->admin())
             ->get('/admin/events/1')
             ->assertOk()
-            ->assertSee('name="tipe_tiket_id"', false)
-            ->assertSee('Early Bird')
-            ->assertSee('VIP');
+            ->assertSee('name="tipe"', false)
+            ->assertSee('Regular')
+            ->assertSee('Premium');
     }
 
-    public function test_admin_bisa_menambah_tiket_vip_dan_tampil_di_halaman_pembeli(): void
+    public function test_admin_bisa_menambah_tiket_premium_dan_tampil_di_halaman_pembeli(): void
     {
-        $vip = TipeTiket::where('nama', 'VIP')->first();
-
         $this->actingAs($this->admin())->post('/admin/tickets', [
-            'event_id' => 1, 'tipe_tiket_id' => $vip->id, 'harga' => 2500000, 'stok' => 20,
+            'event_id' => 1, 'tipe' => 'premium', 'harga' => 2500000, 'stok' => 20,
         ])->assertRedirect(route('admin.events.show', 1));
 
         $this->get('/events/1')
             ->assertOk()
-            ->assertSee('VIP')
+            ->assertSee('Premium')
             ->assertSee('Rp 2.500.000');
     }
 
     public function test_tiket_dengan_tipe_tidak_valid_ditolak(): void
     {
         $this->actingAs($this->admin())->post('/admin/tickets', [
-            'event_id' => 1, 'tipe_tiket_id' => 999, 'harga' => 1000, 'stok' => 1,
-        ])->assertSessionHasErrors('tipe_tiket_id');
-    }
-
-    public function test_ganti_nama_tipe_tiket_ikut_berubah_di_semua_tiket(): void
-    {
-        $premium = TipeTiket::where('nama', 'Premium')->first();
-
-        $this->actingAs($this->admin())->put("/admin/ticket-types/{$premium->id}", ['nama' => 'Premium Plus']);
-
-        $this->get('/events/1')->assertSee('Premium Plus');
-        $this->actingAs($this->user())->get('/orders/1')->assertSee('Premium Plus');
-        $this->assertEquals(3, Tiket::where('tipe_tiket_id', $premium->id)->count());
+            'event_id' => 1, 'tipe' => 'vip', 'harga' => 1000, 'stok' => 1,
+        ])->assertSessionHasErrors('tipe');
     }
 }

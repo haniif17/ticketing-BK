@@ -43,7 +43,6 @@
                     <tr>
                         <th>No</th>
                         <th class="w-1/2">Nama Tipe Tiket</th>
-                        <th>Dipakai oleh Tiket</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
@@ -52,7 +51,6 @@
                         <tr>
                             <th>{{ $index + 1 }}</th>
                             <td>{{ $tipe->nama }}</td>
-                            <td>{{ $tipe->tikets_count }}</td>
                             <td>
                                 <button class="btn btn-sm btn-primary mr-2" onclick="openEditModal(this)"
                                     data-id="{{ $tipe->id }}" data-nama="{{ $tipe->nama }}">Edit</button>
@@ -62,7 +60,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="text-center">Tidak ada tipe tiket tersedia.</td>
+                            <td colspan="3" class="text-center">Tidak ada tipe tiket tersedia.</td>
                         </tr>
                     @endforelse
                 </tbody>
