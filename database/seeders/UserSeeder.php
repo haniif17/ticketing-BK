@@ -8,28 +8,28 @@ use Illuminate\Database\Seeder;
 class UserSeeder extends Seeder
 {
     /**
-     * Seeder untuk membuat user admin dan user biasa.
+     * Seed the admin and regular development accounts without duplicates.
      */
     public function run(): void
     {
-        $users = [
+        User::updateOrCreate(
+            ['email' => 'admin@gmail.com'],
             [
                 'name' => 'Admin User',
-                'email' => 'admin@gmail.com',
                 'password' => bcrypt('password'),
                 'role' => 'admin',
-            ],
+                'no_hp' => null,
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'user@gmail.com'],
             [
                 'name' => 'Regular User',
-                'email' => 'user@gmail.com',
                 'password' => bcrypt('password'),
                 'no_hp' => '081234567890',
                 'role' => 'user',
-            ],
-        ];
-
-        foreach ($users as $user) {
-            User::create($user);
-        }
+            ]
+        );
     }
 }

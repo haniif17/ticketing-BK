@@ -27,3 +27,4 @@ Thumbs.db
 /storage/framework/cache/data/*
 *.pem
 credentials.json
+/database/*.sqlite*
